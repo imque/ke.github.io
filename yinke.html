@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尹可 | 江苏金城武的雅舍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入谷歌字体：马善政毛笔字 & 思源宋体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- 引入今日诗词 API SDK -->
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <style>
+        /* 自定义水墨风格动画与样式 */
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f0f0f4;
+            /* 远山背景图 */
+            background-image: url('https://images.unsplash.com/photo-1518133527732-b7e1c8d67280?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* 毛笔字体类 */
+        .font-ink {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        /* 宣纸质感容器 */
+        .rice-paper {
+            background-color: rgba(253, 251, 247, 0.92);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d6d3c9' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        /* 竖排文字模式 (用于诗词) */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 0.2em;
+        }
+
+        /* 印章效果 */
+        .seal {
+            border: 2px solid #b91c1c;
+            color: #b91c1c;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            transform: rotate(-3deg);
+            opacity: 0.9;
+        }
+        
+        /* 墨韵淡入动画 */
+        .fade-in-ink {
+            animation: inkFlow 2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes inkFlow {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc; 
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-10 px-4">
+
+    <!-- 遮罩层，让背景不那么抢眼 -->
+    <div class="fixed inset-0 bg-white/30 pointer-events-none z-0"></div>
+
+    <!-- 主内容卡片：仿宣纸信笺 -->
+    <main class="rice-paper relative z-10 w-full max-w-2xl rounded-sm p-8 md:p-12 overflow-hidden fade-in-ink shadow-2xl border-t-8 border-stone-800">
+        
+        <!-- 装饰性水墨元素 (左上角) -->
+        <div class="absolute top-0 left-0 opacity-10 pointer-events-none transform -translate-x-10 -translate-y-10">
+            <svg width="300" height="300" viewBox="0 0 200 200">
+                <path fill="#000" d="M45.7,11.3C40.6,15.8,32.3,25,29.8,37.6c-1.8,9.2,2.5,16.8,8.2,18.4c16.3,4.6,39.6-11.2,42.5-17.8 C85.9,26.5,55.4,2.9,45.7,11.3z"/>
+            </svg>
+        </div>
+
+        <!-- 顶部：名号与头衔 -->
+        <header class="text-center mb-10 space-y-4">
+            <div class="inline-block relative">
+                <h1 class="text-5xl md:text-6xl font-ink text-stone-900 mb-2 tracking-widest">尹 可</h1>
+                <div class="absolute -right-6 -bottom-2 seal font-serif">黑美男</div>
+            </div>
+            <p class="text-stone-600 text-lg tracking-widest font-ink border-b border-stone-300 pb-4 inline-block px-8">
+                江苏金城武 · 雅舍
+            </p>
+        </header>
+
+        <!-- 核心内容区 -->
+        <section class="flex flex-col md:flex-row gap-8 items-start">
+            
+            <!-- 左侧：每日诗词 API (竖排文字) -->
+            <div class="hidden md:flex flex-col h-64 border-r border-stone-300 pr-6 justify-center bg-stone-50/50 rounded-lg">
+                <div id="poetry-container" class="writing-vertical text-xl text-stone-800 font-ink h-full mx-auto leading-loose" style="min-width: 60px;">
+                    <span class="animate-pulse text-gray-400 text-sm">寻诗中...</span>
+                </div>
+            </div>
+
+            <!-- 右侧：个人简介 -->
+            <div class="flex-1 space-y-6 text-stone-800">
+                <!-- 自我介绍 -->
+                <div class="bg-white/60 p-5 rounded shadow-sm border-l-4 border-stone-700">
+                    <p class="leading-loose text-justify text-lg">
+                        <span class="font-bold text-xl block mb-2 font-ink">江湖人称：</span>
+                        素有<span class="font-bold text-stone-900 mx-1">“江苏金城武”</span>美誉。
+                        能文能武，作诗百首。
+                    </p>
+                    <p class="leading-loose mt-4 text-justify text-lg">
+                        平生别无他求，唯爱天天沉迷于
+                        <span class="text-indigo-900 font-bold bg-indigo-50 px-1 rounded mx-1">“鸣潮”</span>
+                        此等高雅游戏，以此修身养性，悟道参禅。
+                    </p>
+                </div>
+
+                <!-- 底部骚话 -->
+                <div class="mt-8 pt-6 border-t border-dashed border-stone-300 text-center">
+                    <p class="text-xl font-ink text-stone-700 italic transform transition hover:scale-105 duration-300 cursor-default">
+                        “ 若有小娘子来到此雅地，<br>小生这厢有礼了。”
+                    </p>
+                    <div class="mt-4 flex justify-center gap-2 text-stone-400">
+                        <span class="text-xs border border-stone-300 px-2 py-1 rounded">诗酒趁年华</span>
+                        <span class="text-xs border border-stone-300 px-2 py-1 rounded">鸣潮启动</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 移动端显示的诗词 (横排) -->
+        <div class="md:hidden mt-8 text-center border-t border-stone-200 pt-6">
+            <div id="poetry-mobile" class="text-xl font-ink text-stone-800 leading-relaxed">
+               正在推敲佳句...
+            </div>
+            <div id="poetry-author-mobile" class="text-sm text-stone-500 mt-2 font-serif"></div>
+        </div>
+
+        <!-- 底部链接 -->
+        <footer class="mt-12 text-center text-stone-400 text-sm font-light">
+            <p>&copy; 2024 yinke.tech | 墨染流年</p>
+            <div class="mt-2 space-x-4">
+                <a href="https://github.com/" class="hover:text-stone-800 transition">GitHub</a>
+                <span class="text-stone-300">|</span>
+                <a href="mailto:your-email@example.com" class="hover:text-stone-800 transition">飞鸽传书</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // 调用今日诗词 API
+        jinrishici.load(function(result) {
+            const poemContent = result.data.content;
+            const poemAuthor = "— " + result.data.origin.dynasty + " · " + result.data.origin.author;
+
+            // 更新桌面端 (竖排)
+            const desktopContainer = document.getElementById('poetry-container');
+            if (desktopContainer) {
+                // 简单的处理：如果诗句太长，截取前14个字或者只显示第一句
+                let displayPoem = poemContent.length > 20 ? poemContent.substring(0, 16) + "..." : poemContent;
+                // 将标点符号稍微处理一下，让竖排更好看
+                displayPoem = displayPoem.replace(/，/g, ' ').replace(/。/g, ''); 
+                desktopContainer.innerHTML = displayPoem + "<br><span class='text-xs mt-4 opacity-60'>" + poemAuthor + "</span>";
+            }
+
+            // 更新移动端 (横排)
+            const mobilePoem = document.getElementById('poetry-mobile');
+            const mobileAuthor = document.getElementById('poetry-author-mobile');
+            if (mobilePoem) mobilePoem.innerText = poemContent;
+            if (mobileAuthor) mobileAuthor.innerText = poemAuthor;
+        });
+
+        // 简单的控制台彩蛋
+        console.log(`
+   /\\_/\\  
+  ( o.o )  鸣潮启动！
+   > ^ <
+   
+   欢迎来到江苏金城武的代码领地。
+        `);
+    </script>
+</body>
+</html>
